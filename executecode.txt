@@ -1,0 +1,28 @@
+cd '/home/sreshth-aarya/Documents/RISC V CPU'
+
+iverilog -o pipeline_sim \
+  alu.v \
+  alu_decoder.v \
+  control_unit.v \
+  main_decoder.v \
+  sign_extend.v \
+  fetch.v \
+  decode.v \
+  execute.v \
+  memory.v \
+  writeback.v \
+  hazard_unit.v \
+  regfile.v \
+  mux.v \
+  pc.v \
+  pc_adder.v \
+  data_memory.v \
+  instruction_memory.v \
+  pipeline_top.v \
+  pipeline_tb.v
+
+
+
+  vvp pipeline_sim
+
+  gtkwave pipeline_top.vcd &
